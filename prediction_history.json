@@ -1,0 +1,117 @@
+[
+  {
+    "timestamp": "2026-12-28T22:34:01",
+    "model": "Random Forest",
+    "input_house": {
+      "area": 5000,
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "stories": 2,
+      "parking": 1,
+      "mainroad": "yes",
+      "airconditioning": "yes",
+      "furnishingstatus": "furnished"
+    },
+    "predicted_price_million_units": 7.571,
+    "metrics": {
+      "MAE": 1.0834,
+      "RMSE": 1.502,
+      "R2": 0.5537
+    }
+  },
+  {
+    "timestamp": "2026-12-28T22:43:41",
+    "model": "Random Forest",
+    "input_house": {
+      "area": 5000,
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "stories": 2,
+      "parking": 1,
+      "mainroad": "yes",
+      "airconditioning": "yes",
+      "furnishingstatus": "furnished"
+    },
+    "predicted_price_million_units": 7.571,
+    "metrics": {
+      "MAE": 1.0834,
+      "RMSE": 1.502,
+      "R2": 0.5537
+    }
+  },
+  {
+    "timestamp": "2026-12-28T23:17:14",
+    "model": "Random Forest",
+    "input_house": {
+      "area": 1291.6692480000002,
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "stories": 2,
+      "parking": 1,
+      "mainroad": "yes",
+      "airconditioning": "yes",
+      "furnishingstatus": "furnished"
+    },
+    "predicted_price_million_units": 4.661
+  },
+  {
+    "timestamp": "2026-12-28T23:18:41",
+    "model": "Random Forest",
+    "input_house": {
+      "area": 645.8346240000001,
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "stories": 1,
+      "parking": 4,
+      "mainroad": "yes",
+      "airconditioning": "yes",
+      "furnishingstatus": "furnished"
+    },
+    "predicted_price_million_units": 3.392
+  },
+  {
+    "timestamp": "2026-12-28T23:43:46",
+    "model": "Random Forest",
+    "input_house": {
+      "area": 645.8346240000001,
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "stories": 1,
+      "parking": 4,
+      "mainroad": "yes",
+      "airconditioning": "yes",
+      "furnishingstatus": "furnished"
+    },
+    "predicted_price_million_units": 3.392
+  },
+  {
+    "timestamp": "2026-12-28T23:47:13",
+    "model": "Random Forest",
+    "input_house": {
+      "area": 645.8346240000001,
+      "bedrooms": 2,
+      "bathrooms": 1,
+      "stories": 1,
+      "parking": 4,
+      "mainroad": "yes",
+      "airconditioning": "yes",
+      "furnishingstatus": "furnished"
+    },
+    "predicted_price_million_units": 3.392
+  },
+  {
+    "timestamp": "2026-12-29T00:02:58",
+    "model": "Linear Regression",
+    "input_house": {
+      "area": 1291.6692480000002,
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "stories": 2,
+      "parking": 1,
+      "mainroad": "yes",
+      "airconditioning": "yes",
+      "furnishingstatus": "furnished"
+    },
+    "predicted_price_million_units": 5.59
+  }
+]
