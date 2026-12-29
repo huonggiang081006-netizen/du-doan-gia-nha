@@ -139,9 +139,9 @@ if predict_clicked:
         gia_str = f"{price_vnd / 1_000_000:.0f} triệu VNĐ"
     st.success(f"Giá dự đoán (tham khảo): {gia_str}")
         
-        joblib.dump(result["pipeline"], MODEL_FILE)
-        st.caption("Lưu ý: Giá hiển thị mang tính tham chiếu theo dữ liệu mẫu gốc (housing_data.csv, đơn vị ft²), chưa chuẩn hóa theo thị trường BĐS Việt Nam.")
-        st.caption("Đã lưu mô hình vào house_price_pipeline.joblib và lịch sử vào prediction_history.json.")
+    joblib.dump(result["pipeline"], MODEL_FILE)
+    st.caption("Lưu ý: Giá hiển thị mang tính tham chiếu theo dữ liệu mẫu gốc (housing_data.csv, đơn vị ft²), chưa chuẩn hóa theo thị trường BĐS Việt Nam.")
+    st.caption("Đã lưu mô hình vào house_price_pipeline.joblib và lịch sử vào prediction_history.json.")
 
 st.markdown("---")
 
