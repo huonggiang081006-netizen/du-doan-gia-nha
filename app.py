@@ -138,7 +138,6 @@ if predict_clicked:
     else:
         gia_str = f"{price_vnd / 1_000_000:.0f} triệu VNĐ"
     st.success(f"Giá dự đoán (tham khảo): {gia_str}")
-st.caption("Lưu ý: Giá hiển thị mang tính tham chiếu theo dữ liệu mẫu gốc (housing_data.csv, đơn vị ft²), chưa chuẩn hóa theo thị trường BĐS Việt Nam.")        "timestamp": datetime.now().isoformat(timespec="seconds"),
         "model": model_name,
         "input_house": house.iloc[0].to_dict(),
         "predicted_price_million_units": round(predicted, 3),
@@ -146,7 +145,6 @@ st.caption("Lưu ý: Giá hiển thị mang tính tham chiếu theo dữ liệu 
         joblib.dump(result["pipeline"], MODEL_FILE)
         st.caption("Lưu ý: Giá hiển thị mang tính tham chiếu theo dữ liệu mẫu gốc (housing_data.csv, đơn vị ft²), chưa chuẩn hóa theo thị trường BĐS Việt Nam.")
         st.caption("Đã lưu mô hình vào house_price_pipeline.joblib và lịch sử vào prediction_history.json.")
-    st.caption("Đã lưu mô hình vào house_price_pipeline.joblib và lịch sử vào prediction_history.json.")
 
 st.markdown("---")
 
