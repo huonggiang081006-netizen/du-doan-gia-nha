@@ -108,7 +108,7 @@ result = results[model_name]
 left, right = st.columns([1, 1])
 with left:
     st.subheader("Nhập thông số căn nhà")
-area_ft2 = st.number_input(...)("Diện tích (ft² - theo dữ liệu gốc)", min_value=1500, max_value=20000, value=6000, step=100)  
+area_ft2 = st.number_input("Diện tích (ft² - theo dữ liệu gốc)", min_value=1500, max_value=20000, value=6000, step=100)
 bedrooms = st.number_input("Số phòng ngủ", min_value=1, max_value=10, value=3, step=1)
 bathrooms = st.number_input("Số phòng tắm / WC", min_value=1, max_value=6, value=2, step=1)
 stories = st.number_input("Số tầng", min_value=1, max_value=5, value=2, step=1)
