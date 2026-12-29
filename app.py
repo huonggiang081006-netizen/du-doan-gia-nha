@@ -108,8 +108,7 @@ result = results[model_name]
 left, right = st.columns([1, 1])
 with left:
     st.subheader("Nhập thông số căn nhà")
-    area_m2 = st.number_input("Diện tích (m²)", min_value=20, max_value=2000, value=120, step=5)
-    bedrooms = st.number_input("Số phòng ngủ", min_value=1, max_value=10, value=3, step=1)
+area_m2 = st.number_input("Diện tích (ft² - theo dữ liệu gốc)", min_value=1500, max_value=20000, value=6000, step=100)    bedrooms = st.number_input("Số phòng ngủ", min_value=1, max_value=10, value=3, step=1)
     bathrooms = st.number_input("Số phòng tắm / WC", min_value=1, max_value=6, value=2, step=1)
     stories = st.number_input("Số tầng", min_value=1, max_value=5, value=2, step=1)
     parking = st.number_input("Số chỗ đỗ xe", min_value=0, max_value=5, value=1, step=1)
@@ -122,7 +121,7 @@ with left:
 
 if predict_clicked:
     house = pd.DataFrame([{
-        "area": area_m2 * 10.7639104,
+        "area": area_m2,
         "bedrooms": bedrooms,
         "bathrooms": bathrooms,
         "stories": stories,
