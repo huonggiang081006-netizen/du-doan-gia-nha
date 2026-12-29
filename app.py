@@ -118,13 +118,7 @@ with left:
     furnishingstatus = st.selectbox("Tình trạng nội thất", ["furnished", "semi-furnished", "unfurnished"], format_func=lambda x: {"furnished":"Đầy đủ", "semi-furnished":"Cơ bản", "unfurnished":"Không có"}[x])
     predict_clicked = st.button("🔮 DỰ ĐOÁN GIÁ NHÀ", type="primary", use_container_width=True)
 
-with right:
-    st.subheader("Kết quả đánh giá mô hình")
-    m1, m2, m3 = st.columns(3)
-    m1.metric("MAE (Sai số tuyệt đối TB)", f"{result['mae']:.3f}", help="Độ lệch trung bình giữa giá thực tế và giá dự đoán")
-    m2.metric("RMSE (Căn bậc 2 sai số TB)", f"{result['rmse']:.3f}", help="Phạt nặng hơn các dự đoán lệch xa")
-    m3.metric("R² (Hệ số xác định)", f"{result['r2']:.3f}", help="Mức độ giải thích biến động giá (càng gần 1 càng tốt)")
-    st.caption("MAE: Sai số tuyệt đối TB · RMSE: Căn bậc 2 sai số bình phương TB · R²: Hệ số xác định (càng gần 1 càng tốt).")
+
 
 if predict_clicked:
     house = pd.DataFrame([{
