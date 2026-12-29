@@ -108,21 +108,21 @@ result = results[model_name]
 left, right = st.columns([1, 1])
 with left:
     st.subheader("Nhập thông số căn nhà")
-area_m2 = st.number_input("Diện tích (ft² - theo dữ liệu gốc)", min_value=1500, max_value=20000, value=6000, step=100)  
+area_ft2 = st.number_input(...)("Diện tích (ft² - theo dữ liệu gốc)", min_value=1500, max_value=20000, value=6000, step=100)  
 bedrooms = st.number_input("Số phòng ngủ", min_value=1, max_value=10, value=3, step=1)
-    bathrooms = st.number_input("Số phòng tắm / WC", min_value=1, max_value=6, value=2, step=1)
-    stories = st.number_input("Số tầng", min_value=1, max_value=5, value=2, step=1)
-    parking = st.number_input("Số chỗ đỗ xe", min_value=0, max_value=5, value=1, step=1)
-    mainroad = st.selectbox("Nhà nằm trên đường chính?", ["yes", "no"], format_func=lambda x: "Có" if x == "yes" else "Không")
-    airconditioning = st.selectbox("Có điều hòa?", ["yes", "no"], format_func=lambda x: "Có" if x == "yes" else "Không")
-    furnishingstatus = st.selectbox("Tình trạng nội thất", ["furnished", "semi-furnished", "unfurnished"], format_func=lambda x: {"furnished":"Đầy đủ", "semi-furnished":"Cơ bản", "unfurnished":"Không có"}[x])
-    predict_clicked = st.button("🔮 DỰ ĐOÁN GIÁ NHÀ", type="primary", use_container_width=True)
+bathrooms = st.number_input("Số phòng tắm / WC", min_value=1, max_value=6, value=2, step=1)
+stories = st.number_input("Số tầng", min_value=1, max_value=5, value=2, step=1)
+parking = st.number_input("Số chỗ đỗ xe", min_value=0, max_value=5, value=1, step=1)
+mainroad = st.selectbox("Nhà nằm trên đường chính?", ["yes", "no"], format_func=lambda x: "Có" if x == "yes" else "Không")
+airconditioning = st.selectbox("Có điều hòa?", ["yes", "no"], format_func=lambda x: "Có" if x == "yes" else "Không")
+furnishingstatus = st.selectbox("Tình trạng nội thất", ["furnished", "semi-furnished", "unfurnished"], format_func=lambda x: {"furnished":"Đầy đủ", "semi-furnished":"Cơ bản", "unfurnished":"Không có"}[x])
+predict_clicked = st.button("🔮 DỰ ĐOÁN GIÁ NHÀ", type="primary", use_container_width=True)
 
 
 
 if predict_clicked:
     house = pd.DataFrame([{
-        "area": area_m2,
+        "area": area_ft2,
         "bedrooms": bedrooms,
         "bathrooms": bathrooms,
         "stories": stories,
@@ -138,8 +138,7 @@ if predict_clicked:
     else:
         gia_str = f"{price_vnd / 1_000_000:.0f} triệu VNĐ"
     st.success(f"Giá dự đoán (tham khảo): {gia_str}")
-    st.caption("Lưu ý: Bộ dữ liệu Housing.csv phổ biến không xác nhận đây là giá nhà tại Việt Nam.")
-    save_history({
+st.caption("Lưu ý: Giá hiển thị mang tính tham chiếu theo dữ liệu mẫu gốc (housing_data.csv, đơn vị ft²), chưa chuẩn hóa theo thị trường BĐS Việt Nam.")    save_history({
         "timestamp": datetime.now().isoformat(timespec="seconds"),
         "model": model_name,
         "input_house": house.iloc[0].to_dict(),
@@ -163,7 +162,7 @@ df_show["furnishingstatus"] = df_show["furnishingstatus"].map({
 })
 
 df_show = df_show.rename(columns={
-    "area": "Diện tích (m²)",
+    "area": "Diện tích (ft²)",
     "bedrooms": "Số phòng ngủ",
     "bathrooms": "Số phòng tắm / WC",
     "stories": "Số tầng",
