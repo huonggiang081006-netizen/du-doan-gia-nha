@@ -155,29 +155,7 @@ if predict_clicked:
     st.caption("Đã lưu mô hình vào house_price_pipeline.joblib và lịch sử vào prediction_history.json.")
 
 st.markdown("---")
-st.subheader("Biểu đồ đánh giá")
-chart1, chart2 = st.columns(2)
-with chart1:
-    fig, ax = plt.subplots()
-    names = list(results.keys())
-    scores = [results[n]["r2"] for n in names]
-    ax.bar(names, scores)
-    ax.set_ylabel("R²")
-    ax.set_title("So sánh hệ số xác định")
-    ax.set_ylim(0, 1)
-    st.pyplot(fig)
-    plt.close(fig)
-with chart2:
-    fig, ax = plt.subplots()
-    ax.scatter(result["y_test"], result["pred"], alpha=0.65)
-    low = min(float(result["y_test"].min()), float(np.min(result["pred"])))
-    high = max(float(result["y_test"].max()), float(np.max(result["pred"])))
-    ax.plot([low, high], [low, high], linestyle="--")
-    ax.set_xlabel("Giá thực tế (đơn vị triệu)")
-    ax.set_ylabel("Giá dự đoán (đơn vị triệu)")
-    ax.set_title("Giá thực tế và giá dự đoán")
-    st.pyplot(fig)
-    plt.close(fig)
+
 
 st.subheader("Dữ liệu mẫu")
 df_show = df.head(10).copy()
